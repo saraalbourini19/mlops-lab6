@@ -1,0 +1,272 @@
+{
+  "config": {
+    "base_url": "http://localhost:8000/v1",
+    "endpoint": "http://localhost:8000/v1/chat/completions",
+    "model": "Qwen/Qwen3-0.6B",
+    "requests_per_level": 8,
+    "concurrency_levels": [
+      1,
+      4
+    ],
+    "max_tokens": 32,
+    "temperature": 0.0,
+    "prompt": "Explain in one sentence what MLOps is.",
+    "stream": true,
+    "enable_thinking": false,
+    "warmup_requests_per_level": 0,
+    "request_timeout_s": 300.0,
+    "timestamp_utc": "2026-12-26T17:05:55Z"
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 8,
+      "succeeded": 0,
+      "failed": 8,
+      "success_rate_pct": 0.0,
+      "wall_time_s": 32.542871,
+      "ttft_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "total_latency_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "tokens_per_second": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "aggregate": {
+        "prompt_tokens": null,
+        "output_tokens": 0,
+        "output_tokens_per_second": 0.0,
+        "requests_per_second": 0.0
+      },
+      "samples": [
+        {
+          "request_id": 0,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 1,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 2,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 3,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 4,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 5,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 6,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 7,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 8,
+      "succeeded": 0,
+      "failed": 8,
+      "success_rate_pct": 0.0,
+      "wall_time_s": 8.12235,
+      "ttft_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "total_latency_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "tokens_per_second": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "aggregate": {
+        "prompt_tokens": null,
+        "output_tokens": 0,
+        "output_tokens_per_second": 0.0,
+        "requests_per_second": 0.0
+      },
+      "samples": [
+        {
+          "request_id": 0,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 1,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 2,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 3,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 4,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 5,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 6,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        },
+        {
+          "request_id": 7,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection refused: the server is not accepting connections yet ([WinError 10061] No connection could be made because the target machine actively refused it) [hint: Verify the server is running and inspect its logs (`docker ps`, `docker logs <container>`). For the local CPU vLLM image run it with `--shm-size=1g --memory=8g -e VLLM_CPU_KVCACHE_SPACE=1 -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=4` and keep `--enforce-eager` in the vLLM serve command; missing /dev/shm, auto thread binding, or torch.compile OOM makes EngineCore exit after initialization and closes client connections.]",
+          "error_kind": "connection_refused"
+        }
+      ]
+    }
+  ]
+}

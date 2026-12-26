@@ -1,0 +1,75 @@
+name: Evaluation Gate
+
+# Runs unit tests, produces an offline evaluation report, and blocks PRs/pushes
+# when exact_match or judge_score is below the configured thresholds.
+#
+# Repository variables (optional):
+#   MIN_EXACT_MATCH  minimum exact_match (default 0.5)
+#   MIN_JUDGE_SCORE  minimum judge_score (default 0.7)
+#
+# The workflow uses `evaluate.py --mode mock` so it can run on hosted runners
+# without a live vLLM/ML endpoint. For a live evaluation against deployed
+# services, run `python eval/evaluate.py` locally or in a deployment workflow
+# with VLLM_BASE_URL, ML_PREDICT_URL, and JUDGE_* configured, then run
+# `python eval/ci_gate.py`.
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval-gate:
+    name: Pytest and evaluation gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      MIN_EXACT_MATCH: ${{ vars.MIN_EXACT_MATCH || '0.5' }}
+      MIN_JUDGE_SCORE: ${{ vars.MIN_JUDGE_SCORE || '0.7' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: app/requirements-rag.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r app/requirements-rag.txt pytest
+
+      - name: Run pytest
+        run: python -m pytest -q
+
+      - name: Run offline evaluation smoke
+        run: |
+          python eval/evaluate.py \
+            --mode mock \
+            --report-json eval/report.json \
+            --report-md eval/report.md
+
+      - name: Enforce evaluation thresholds
+        run: python eval/ci_gate.py --report eval/report.json
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: |
+            eval/report.json
+            eval/report.md
+          if-no-files-found: warn

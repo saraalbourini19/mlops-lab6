@@ -1,0 +1,854 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T17:06:15+00:00",
+  "mode": "mock",
+  "golden_set": "C:\\Users\\hatem\\Downloads\\mlops-lab6\\eval\\golden_set.jsonl",
+  "total": 20,
+  "exact_matches": 20,
+  "exact_match": 1.0,
+  "judge_score": 1.0,
+  "tool_call_accuracy": 1.0,
+  "predict_items": 6,
+  "rag_items": 14,
+  "agent_errors": 0,
+  "judge_errors": 0,
+  "agent_model": "mock-rag-model",
+  "judge_model": "mock-judge-model",
+  "by_language": {
+    "ar": {
+      "total": 10,
+      "exact_matches": 10,
+      "exact_match": 1.0,
+      "judge_score": 1.0
+    },
+    "en": {
+      "total": 10,
+      "exact_matches": 10,
+      "exact_match": 1.0,
+      "judge_score": 1.0
+    }
+  },
+  "by_category": {
+    "predict": {
+      "total": 6,
+      "exact_matches": 6,
+      "exact_match": 1.0,
+      "judge_score": 1.0
+    },
+    "rag": {
+      "total": 14,
+      "exact_matches": 14,
+      "exact_match": 1.0,
+      "judge_score": 1.0
+    }
+  },
+  "notes": [
+    "Mock mode uses in-process OpenAI-compatible and /predict stubs so CI exercises the real RAG agent loop, retrieval, HTTP tool call, judge response parsing, and reporting without external services."
+  ],
+  "results": [
+    {
+      "id": "en_rag_mlops",
+      "language": "en",
+      "category": "rag",
+      "question": "What is MLOps?",
+      "expected_answer": "MLOps combines machine learning, software engineering, and operations so that models can be trained, tested, deployed, monitored, and improved reliably in production. It emphasizes automation, reproducibility, versioning, and continuous delivery.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "MLOps combines machine learning, software engineering, and operations so that models can be trained, tested, deployed, monitored, and improved reliably in production. It emphasizes automation, reproducibility, versioning, and continuous delivery.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "What is MLOps?",
+          "score": 0.303323
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "ما هو MLOps؟",
+          "score": 0.293374
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 660.983,
+      "judge_latency_ms": 4.569
+    },
+    {
+      "id": "en_rag_drift",
+      "language": "en",
+      "category": "rag",
+      "question": "What is data drift, and how do teams detect it?",
+      "expected_answer": "Data drift is a change in the distribution of production input data compared with the training or reference data. Teams detect it by comparing statistical summaries or running drift tests such as Evidently, then investigate alerts before model quality degrades.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "Data drift is a change in the distribution of production input data compared with the training or reference data. Teams detect it by comparing statistical summaries or running drift tests such as Evidently, then investigate alerts before model quality degrades.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "Data Drift and Model Monitoring",
+          "score": 0.529764
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "انحراف البيانات ومراقبة النماذج",
+          "score": 0.139457
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 92.803,
+      "judge_latency_ms": 31.654
+    },
+    {
+      "id": "en_rag_port",
+      "language": "en",
+      "category": "rag",
+      "question": "What port does vLLM expose its OpenAI-compatible HTTP API on?",
+      "expected_answer": "8000",
+      "accepted_answers": [
+        "8000",
+        "port 8000"
+      ],
+      "expected_tool": null,
+      "answer": "8000",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.4389
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.12581
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 109.148,
+      "judge_latency_ms": 28.205
+    },
+    {
+      "id": "en_rag_kv_cache",
+      "language": "en",
+      "category": "rag",
+      "question": "Which environment variable controls the vLLM CPU KV cache size?",
+      "expected_answer": "VLLM_CPU_KVCACHE_SPACE",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "VLLM_CPU_KVCACHE_SPACE",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.455926
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.297678
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 96.531,
+      "judge_latency_ms": 28.321
+    },
+    {
+      "id": "en_rag_model",
+      "language": "en",
+      "category": "rag",
+      "question": "What is the full name of the model served on CPU in this lab?",
+      "expected_answer": "Qwen/Qwen3-0.6B",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "Qwen/Qwen3-0.6B",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.334023
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.122348
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Data Drift and Model Monitoring",
+          "score": 0.112032
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 98.049,
+      "judge_latency_ms": 3.934
+    },
+    {
+      "id": "en_rag_rag_tool",
+      "language": "en",
+      "category": "rag",
+      "question": "How does RAG retrieve relevant notes, and what does the predict_ml tool do?",
+      "expected_answer": "RAG retrieves relevant notes with TF-IDF or keyword search before prompting the model. The agent answers from the retrieved context and can call predict_ml(payload), which sends a JSON payload to the ML prediction service at /predict and returns the prediction.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "RAG retrieves relevant notes with TF-IDF or keyword search before prompting the model. The agent answers from the retrieved context and can call predict_ml(payload), which sends a JSON payload to the ML prediction service at /predict and returns the prediction.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.441774
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.147027
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Tracing and Observability",
+          "score": 0.131853
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 94.526,
+      "judge_latency_ms": 24.294
+    },
+    {
+      "id": "en_rag_tracing",
+      "language": "en",
+      "category": "rag",
+      "question": "Which MLflow spans trace a RAG request, and what do they capture?",
+      "expected_answer": "MLflow records each RAG request with retrieval, llm_call, and tool_predict spans. The spans capture latency and token usage so slow or expensive steps can be diagnosed.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "MLflow records each RAG request with retrieval, llm_call, and tool_predict spans. The spans capture latency and token usage so slow or expensive steps can be diagnosed.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "Tracing and Observability",
+          "score": 0.42338
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.137954
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.078971
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 126.931,
+      "judge_latency_ms": 28.581
+    },
+    {
+      "id": "en_predict_sample",
+      "language": "en",
+      "category": "predict",
+      "question": "Call predict_ml to send the payload {\"x\": 1, \"name\": \"sample\"} to /predict and report the prediction.",
+      "expected_answer": "The agent calls predict_ml with payload {\"x\": 1, \"name\": \"sample\"} and reports the prediction returned by the ML service.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "x": 1,
+          "name": "sample"
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "x": 1,
+              "name": "sample"
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.483436
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.19715
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.110509
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 164.29,
+      "judge_latency_ms": 22.77
+    },
+    {
+      "id": "en_predict_score",
+      "language": "en",
+      "category": "predict",
+      "question": "Use predict_ml to score {\"x\": -2, \"y\": 3.5} with the ML service at /predict.",
+      "expected_answer": "The agent calls predict_ml with payload {\"x\": -2, \"y\": 3.5} and reports the prediction returned by the ML service.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "x": -2,
+          "y": 3.5
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "x": -2,
+              "y": 3.5
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.339232
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.182912
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Tracing and Observability",
+          "score": 0.136819
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 172.473,
+      "judge_latency_ms": 15.865
+    },
+    {
+      "id": "en_predict_text",
+      "language": "en",
+      "category": "predict",
+      "question": "Run predict_ml for {\"text\": \"great product\", \"lang\": \"en\", \"rating\": 5} against /predict.",
+      "expected_answer": "The agent calls predict_ml with payload {\"text\": \"great product\", \"lang\": \"en\", \"rating\": 5} and reports the prediction returned by the ML service.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "text": "great product",
+          "lang": "en",
+          "rating": 5
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "text": "great product",
+              "lang": "en",
+              "rating": 5
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.297106
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.208846
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.100512
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 160.355,
+      "judge_latency_ms": 27.23
+    },
+    {
+      "id": "ar_rag_mlops",
+      "language": "ar",
+      "category": "rag",
+      "question": "ما هو MLOps؟",
+      "expected_answer": "يدمج MLOps بين تعلم الآلة وهندسة البرمجيات والعمليات لنشر النماذج ومراقبتها وتحسينها بشكل موثوق في بيئة الإنتاج. ويركز على الأتمتة وإعادة الإنتاجية وإدارة الإصدارات والتسليم المستمر.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "يدمج MLOps بين تعلم الآلة وهندسة البرمجيات والعمليات لنشر النماذج ومراقبتها وتحسينها بشكل موثوق في بيئة الإنتاج. ويركز على الأتمتة وإعادة الإنتاجية وإدارة الإصدارات والتسليم المستمر.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "What is MLOps?",
+          "score": 0.303323
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "ما هو MLOps؟",
+          "score": 0.293374
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 94.139,
+      "judge_latency_ms": 14.471
+    },
+    {
+      "id": "ar_rag_drift",
+      "language": "ar",
+      "category": "rag",
+      "question": "ما هو انحراف البيانات وكيف يمكن اكتشافه؟",
+      "expected_answer": "انحراف البيانات هو تغير في توزيع بيانات الإدخال في الإنتاج مقارنة ببيانات المرجع أو التدريب. يمكن اكتشافه بمقارنة الملخصات الإحصائية أو باستخدام اختبارات مثل Evidently، ثم التحقق من التنبيهات قبل تدهور جودة النموذج.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "انحراف البيانات هو تغير في توزيع بيانات الإدخال في الإنتاج مقارنة ببيانات المرجع أو التدريب. يمكن اكتشافه بمقارنة الملخصات الإحصائية أو باستخدام اختبارات مثل Evidently، ثم التحقق من التنبيهات قبل تدهور جودة النموذج.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "انحراف البيانات ومراقبة النماذج",
+          "score": 0.428846
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 94.935,
+      "judge_latency_ms": 18.565
+    },
+    {
+      "id": "ar_rag_port",
+      "language": "ar",
+      "category": "rag",
+      "question": "على أي منفذ يوفر vLLM واجهة برمجية متوافقة مع OpenAI؟",
+      "expected_answer": "8000",
+      "accepted_answers": [
+        "8000",
+        "المنفذ 8000",
+        "على المنفذ 8000"
+      ],
+      "expected_tool": null,
+      "answer": "8000",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.437728
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.150081
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "ما هو MLOps؟",
+          "score": 0.046033
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 109.492,
+      "judge_latency_ms": 4.02
+    },
+    {
+      "id": "ar_rag_hermes",
+      "language": "ar",
+      "category": "rag",
+      "question": "ما اسم محلل استدعاء الأدوات المستخدم مع vLLM في هذا المختبر؟",
+      "expected_answer": "Hermes",
+      "accepted_answers": [
+        "Hermes",
+        "Hermes tool-call parser",
+        "محلل Hermes",
+        "محلل استدعاء الأدوات Hermes",
+        "محلل Hermes لاستدعاء الأدوات"
+      ],
+      "expected_tool": null,
+      "answer": "Hermes",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.320702
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.13412
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.057842
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 106.717,
+      "judge_latency_ms": 5.067
+    },
+    {
+      "id": "ar_rag_kv_cache",
+      "language": "ar",
+      "category": "rag",
+      "question": "ما المتغير الذي يضبط حجم ذاكرة KV cache في vLLM على المعالج؟",
+      "expected_answer": "VLLM_CPU_KVCACHE_SPACE",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "VLLM_CPU_KVCACHE_SPACE",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.377675
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Serving a Small LLM on CPU",
+          "score": 0.252045
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "ما هو MLOps؟",
+          "score": 0.058446
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 114.579,
+      "judge_latency_ms": 3.993
+    },
+    {
+      "id": "ar_rag_rag_tool",
+      "language": "ar",
+      "category": "rag",
+      "question": "كيف يسترجع التوليد المعزز بالاسترجاع الملاحظات، وماذا تفعل الأداة predict_ml؟",
+      "expected_answer": "يسترجع RAG الملاحظات الأكثر صلة باستخدام TF-IDF أو البحث بالكلمات المفتاحية قبل إرسال السؤال إلى النموذج. ويستعين الوكيل بالسياق المسترجع ويمكنه استدعاء predict_ml(payload) التي ترسل حمولة JSON إلى خدمة التنبؤ عند /predict وتعيد نتيجة التنبؤ.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "يسترجع RAG الملاحظات الأكثر صلة باستخدام TF-IDF أو البحث بالكلمات المفتاحية قبل إرسال السؤال إلى النموذج. ويستعين الوكيل بالسياق المسترجع ويمكنه استدعاء predict_ml(payload) التي ترسل حمولة JSON إلى خدمة التنبؤ عند /predict وتعيد نتيجة التنبؤ.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.493304
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.145773
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.036737
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 112.817,
+      "judge_latency_ms": 24.549
+    },
+    {
+      "id": "ar_rag_tracing",
+      "language": "ar",
+      "category": "rag",
+      "question": "ما النطاقات التي يسجلها MLflow لطلب RAG وماذا تسجل؟",
+      "expected_answer": "يسجل MLflow تتبع الطلبات على شكل نطاقات (spans). تسجل النطاقات retrieval وllm_call وtool_predict زمن الاستجابة واستهلاك الرموز لتشخيص الخطوات البطيئة.",
+      "accepted_answers": [],
+      "expected_tool": null,
+      "answer": "يسجل MLflow تتبع الطلبات على شكل نطاقات (spans). تسجل النطاقات retrieval وllm_call وtool_predict زمن الاستجابة واستهلاك الرموز لتشخيص الخطوات البطيئة.",
+      "tool_calls": [],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.217948
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "Tracing and Observability",
+          "score": 0.159125
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.104677
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: the answer exactly matches the reference answer.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 106.912,
+      "judge_latency_ms": 4.254
+    },
+    {
+      "id": "ar_predict_sample",
+      "language": "ar",
+      "category": "predict",
+      "question": "استخدم predict_ml لإرسال الحمولة {\"x\": 4, \"name\": \"عينة\"} إلى /predict وأخبرني بالتنبؤ.",
+      "expected_answer": "يستدعي الوكيل predict_ml بالحمولة {\"x\": 4, \"name\": \"عينة\"} ويذكر التنبؤ الذي تعيده خدمة التعلم الآلي.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "x": 4,
+          "name": "عينة"
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "x": 4,
+              "name": "عينة"
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.315993
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.242097
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التتبع والمراقبة",
+          "score": 0.081903
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 209.345,
+      "judge_latency_ms": 4.101
+    },
+    {
+      "id": "ar_predict_review",
+      "language": "ar",
+      "category": "predict",
+      "question": "شغّل تنبؤًا للحمولة {\"text\": \"خدمة ممتازة\", \"lang\": \"ar\", \"rating\": 5} باستخدام predict_ml.",
+      "expected_answer": "يستدعي الوكيل predict_ml بالحمولة {\"text\": \"خدمة ممتازة\", \"lang\": \"ar\", \"rating\": 5} ويذكر التنبؤ الذي تعيده خدمة التعلم الآلي.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "text": "خدمة ممتازة",
+          "lang": "ar",
+          "rating": 5
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "text": "خدمة ممتازة",
+              "lang": "ar",
+              "rating": 5
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.272046
+        },
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.201035
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "انحراف البيانات ومراقبة النماذج",
+          "score": 0.060145
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 145.855,
+      "judge_latency_ms": 5.028
+    },
+    {
+      "id": "ar_predict_flags",
+      "language": "ar",
+      "category": "predict",
+      "question": "استخدم predict_ml لتصنيف الحمولة {\"user_id\": 42, \"active\": true, \"score\": 0.87} عبر /predict.",
+      "expected_answer": "يستدعي الوكيل predict_ml بالحمولة {\"user_id\": 42, \"active\": true, \"score\": 0.87} ويذكر التنبؤ الذي تعيده خدمة التعلم الآلي.",
+      "accepted_answers": [],
+      "expected_tool": {
+        "name": "predict_ml",
+        "payload": {
+          "user_id": 42,
+          "active": true,
+          "score": 0.87
+        }
+      },
+      "answer": "The ML service returned the prediction: positive.",
+      "tool_calls": [
+        {
+          "name": "predict_ml",
+          "arguments": {
+            "payload": {
+              "user_id": 42,
+              "active": true,
+              "score": 0.87
+            }
+          },
+          "result": {
+            "prediction": "positive"
+          },
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "en_notes.md",
+          "heading": "RAG, TF-IDF Retrieval, and Tools",
+          "score": 0.242097
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "التوليد المعزز بالاسترجاع والأدوات",
+          "score": 0.170179
+        },
+        {
+          "source": "ar_notes.md",
+          "heading": "تشغيل نموذج لغوي صغير على المعالج",
+          "score": 0.087441
+        }
+      ],
+      "exact_match": true,
+      "judge_score": 1.0,
+      "judge_reason": "Mock judge: predict_ml was called with the expected payload and returned a prediction.",
+      "judge_error": null,
+      "error": null,
+      "agent_latency_ms": 143.195,
+      "judge_latency_ms": 4.3
+    }
+  ]
+}

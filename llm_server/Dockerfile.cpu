@@ -1,0 +1,59 @@
+# CPU-only vLLM OpenAI-compatible server (no GPU required).
+#
+# Build:
+#   docker build -f llm_server/Dockerfile.cpu -t qwen3-vllm-cpu llm_server
+#
+# Run (PowerShell; full runbook in README.md):
+#   docker run --rm --name qwen3-vllm-cpu -p 127.0.0.1:8000:8000 `
+#     --shm-size=1g --memory=8g `
+#     -e VLLM_CPU_KVCACHE_SPACE=1 `
+#     -e VLLM_CPU_OMP_THREADS_BIND=nobind `
+#     -e OMP_NUM_THREADS=4 `
+#     qwen3-vllm-cpu
+#
+# Base image: vLLM 0.36.0 CPU image. The tag is pinned for reproducible builds;
+# override with --build-arg VLLM_BASE_IMAGE=vllm/vllm-openai-cpu:latest.
+ARG VLLM_BASE_IMAGE=vllm/vllm-openai-cpu:v0.36.0
+FROM ${VLLM_BASE_IMAGE}
+
+# Safe CPU defaults:
+# - VLLM_CPU_KVCACHE_SPACE: KV-cache size in GiB. 1 GiB fits alongside the
+#   Qwen3-0.6B weights and PyTorch inside --memory=8g when --enforce-eager is
+#   used; raise it only together with the container memory limit.
+# - VLLM_CPU_OMP_THREADS_BIND=nobind: do NOT use vLLM's "auto" core binding in
+#   containers. On Docker Desktop/WSL2, "auto" selected cores [1,3,5,7,9] and
+#   forced the worker to OMP_NUM_THREADS=5 while EngineCore kept the runtime
+#   value of 4, which can hang/crash the worker. "nobind" inherits the standard
+#   OMP_NUM_THREADS consistently in every process (API, EngineCore, worker).
+#   Override with an explicit id list (e.g. "-e VLLM_CPU_OMP_THREADS_BIND=0-3")
+#   only on hosts where you have verified those CPU ids exist.
+# - OMP_NUM_THREADS=4: consistent OpenMP/torch thread count for all processes.
+#   Override at runtime (e.g. 2 on a 2 vCPU Azure Container App). Use
+#   `docker run --cpus=4` if you also want to cap the container's CPU quota.
+# - HF_HOME=/models: mount a volume here to reuse downloaded model weights
+#   instead of re-downloading ~1.4 GiB on every fresh container.
+ENV VLLM_CPU_KVCACHE_SPACE=1 \
+    VLLM_CPU_OMP_THREADS_BIND=nobind \
+    OMP_NUM_THREADS=4 \
+    HF_HOME=/models \
+    PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+# The CPU image already has model serving wired through `vllm serve`; setting
+# ENTRYPOINT explicitly keeps our CMD independent of the base image default.
+# - --enforce-eager: skip torch.compile/AOT compilation and CUDA-graph-style
+#   warmup on CPU. In vLLM 0.36.0 without it, compilation took minutes and
+#   pushed an 8 GiB container down to ~0.5 GiB free after saving AOT compiled
+#   functions, so KV-cache allocation failed and EngineCore exited; Windows
+#   clients then saw aborted connections (WinError 10053 / RemoteDisconnected).
+#   Eager mode starts faster and uses less memory, at some steady-state
+#   throughput cost.
+# - --max-model-len 4096 keeps a full-context sequence inside the 1 GiB CPU KV
+#   cache and is ample for benchmarking prompts; raise both for longer contexts.
+# - --enable-auto-tool-choice + --tool-call-parser hermes enable the OpenAI-style
+#   tool call that app/rag_agent.py uses for predict_ml(payload). Qwen3 uses the
+#   Hermes/Qwen tool-call format; thinking is disabled per request via
+#   chat_template_kwargs by benchmark.py and rag_agent.py.
+ENTRYPOINT ["vllm", "serve"]
+CMD ["Qwen/Qwen3-0.6B", "--host", "0.0.0.0", "--port", "8000", "--dtype", "bfloat16", "--max-model-len", "4096", "--enforce-eager", "--enable-auto-tool-choice", "--tool-call-parser", "hermes"]

@@ -1,0 +1,144 @@
+name: Deploy CPU vLLM to Azure Container Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "llm_server/Dockerfile.cpu"
+      - ".github/workflows/deploy-aca.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-aca-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ACR_NAME: ${{ vars.ACR_NAME }}
+  ACR_LOGIN_SERVER: ${{ vars.ACR_NAME }}.azurecr.io
+  AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  AZURE_IDENTITY_RESOURCE_ID: ${{ vars.AZURE_IDENTITY_RESOURCE_ID }}
+  CONTAINER_APP_ENV: ${{ vars.CONTAINER_APP_ENV }}
+  CONTAINER_APP_NAME: ${{ vars.CONTAINER_APP_NAME || 'qwen3-vllm-cpu' }}
+  IMAGE_NAME: qwen3-vllm-cpu
+
+jobs:
+  build-and-deploy:
+    name: Build image and deploy to Azure Container Apps
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Validate repository variables
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in ACR_NAME AZURE_RESOURCE_GROUP AZURE_IDENTITY_RESOURCE_ID CONTAINER_APP_ENV; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing repository variable for ${name}. Run the setup block at the bottom of deploy-aca.yml."
+              missing=1
+            fi
+          done
+          exit "${missing}"
+
+      - name: Install Azure Container Apps CLI extension
+        run: az extension add --name containerapp --upgrade --yes
+
+      - name: Log in to Azure Container Registry
+        run: az acr login --name "$ACR_NAME"
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./llm_server/Dockerfile.cpu
+          push: true
+          tags: |
+            ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest
+
+      - name: Deploy to Azure Container Apps
+        id: deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          IMAGE="${ACR_LOGIN_SERVER}/${IMAGE_NAME}:${GITHUB_SHA}"
+
+          FQDN=$(az containerapp create \
+            --name "$CONTAINER_APP_NAME" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --environment "$CONTAINER_APP_ENV" \
+            --image "$IMAGE" \
+            --user-assigned "$AZURE_IDENTITY_RESOURCE_ID" \
+            --registry-server "$ACR_LOGIN_SERVER" \
+            --registry-identity "$AZURE_IDENTITY_RESOURCE_ID" \
+            --cpu 2.0 \
+            --memory 4.0Gi \
+            --min-replicas 0 \
+            --max-replicas 1 \
+            --ingress external \
+            --target-port 8000 \
+            --env-vars VLLM_CPU_KVCACHE_SPACE=2 VLLM_CPU_OMP_THREADS_BIND=nobind OMP_NUM_THREADS=2 \
+            --query properties.configuration.ingress.fqdn \
+            --output tsv)
+
+          echo "Container App URL: https://${FQDN}"
+          {
+            echo "### Deployed ${CONTAINER_APP_NAME}"
+            echo ""
+            printf -- '- Image: `%s`\n' "${IMAGE}"
+            echo "- URL: https://${FQDN}"
+            echo "- Resources: 2 vCPU / 4 GiB memory, replicas 0-1"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+# -----------------------------------------------------------------------------
+# One-time setup (PowerShell; run from a clone of this repo after `az login`
+# and `gh auth login`).
+#
+# Prerequisites: the resource group, ACR, Container Apps environment, and
+# user-assigned managed identity already exist. The identity needs AcrPush on
+# the ACR, Contributor on the resource group, and permission to create role
+# assignments on the ACR (for example Role Based Access Control Administrator)
+# so `az containerapp create --registry-identity` can ensure its AcrPull role.
+#
+#   $Repo          = "OWNER/REPO"
+#   $ResourceGroup = "rg-mlops-lab6"
+#   $IdentityName  = "id-mlops-lab6-gh"
+#   $AcrName       = "acrmlopslab6"
+#   $AppEnv        = "cae-mlops-lab6"
+#   $AppName       = "qwen3-vllm-cpu"
+#
+#   $Identity = az identity show --resource-group $ResourceGroup --name $IdentityName | ConvertFrom-Json
+#   $TenantId = az account show --query tenantId -o tsv
+#   $SubscriptionId = az account show --query id -o tsv
+#
+#   az identity federated-credential create `
+#     --name github-main `
+#     --identity-name $IdentityName `
+#     --resource-group $ResourceGroup `
+#     --issuer "https://token.actions.githubusercontent.com" `
+#     --subject "repo:${Repo}:ref:refs/heads/main" `
+#     --audiences "api://AzureADTokenExchange"
+#
+#   gh secret set AZURE_CLIENT_ID --repo $Repo --body $Identity.clientId
+#   gh secret set AZURE_TENANT_ID --repo $Repo --body $TenantId
+#   gh secret set AZURE_SUBSCRIPTION_ID --repo $Repo --body $SubscriptionId
+#
+#   gh variable set AZURE_RESOURCE_GROUP --repo $Repo --body $ResourceGroup
+#   gh variable set AZURE_IDENTITY_RESOURCE_ID --repo $Repo --body $Identity.id
+#   gh variable set ACR_NAME --repo $Repo --body $AcrName
+#   gh variable set CONTAINER_APP_ENV --repo $Repo --body $AppEnv
+#   gh variable set CONTAINER_APP_NAME --repo $Repo --body $AppName
+# -----------------------------------------------------------------------------

@@ -1,0 +1,256 @@
+{
+  "config": {
+    "base_url": "http://localhost:8000/v1",
+    "endpoint": "http://localhost:8000/v1/chat/completions",
+    "model": "Qwen/Qwen3-0.6B",
+    "requests_per_level": 8,
+    "concurrency_levels": [
+      1,
+      4
+    ],
+    "max_tokens": 32,
+    "temperature": 0.0,
+    "prompt": "Explain in one sentence what MLOps is.",
+    "stream": true,
+    "enable_thinking": false,
+    "warmup_requests_per_level": 0,
+    "request_timeout_s": 300.0,
+    "timestamp_utc": "2026-12-26T15:14:54Z"
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 8,
+      "succeeded": 0,
+      "failed": 8,
+      "success_rate_pct": 0.0,
+      "wall_time_s": 32.57393,
+      "ttft_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "total_latency_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "tokens_per_second": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "aggregate": {
+        "prompt_tokens": null,
+        "output_tokens": 0,
+        "output_tokens_per_second": 0.0,
+        "requests_per_second": 0.0
+      },
+      "samples": [
+        {
+          "request_id": 0,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 1,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 2,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 3,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 4,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 5,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 6,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 7,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "requests": 8,
+      "succeeded": 0,
+      "failed": 8,
+      "success_rate_pct": 0.0,
+      "wall_time_s": 8.101409,
+      "ttft_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "total_latency_s": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "tokens_per_second": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "aggregate": {
+        "prompt_tokens": null,
+        "output_tokens": 0,
+        "output_tokens_per_second": 0.0,
+        "requests_per_second": 0.0
+      },
+      "samples": [
+        {
+          "request_id": 0,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 1,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 2,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 3,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 4,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 5,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 6,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        },
+        {
+          "request_id": 7,
+          "ok": false,
+          "ttft_s": null,
+          "total_latency_s": null,
+          "prompt_tokens": null,
+          "output_tokens": 0,
+          "tokens_per_second": null,
+          "error": "connection error: [WinError 10061] No connection could be made because the target machine actively refused it"
+        }
+      ]
+    }
+  ]
+}
