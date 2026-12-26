@@ -44,7 +44,8 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
-          context: ./app
+          context: ./app/ml_service
+          file: ./app/ml_service/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.image }}
 

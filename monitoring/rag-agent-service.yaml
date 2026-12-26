@@ -1,0 +1,18 @@
+# Service for the RAG agent (app/rag_agent.py --serve) so the rag-agent
+# ServiceMonitor has a matching target with job="rag-agent" (jobLabel: app).
+# The RAG agent Deployment/Pods must carry label app: rag-agent, name the
+# container port http (containerPort 8080), and set VLLM_BASE_URL and
+# ML_PREDICT_URL explicitly. No Deployment is included in this repository yet.
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-agent
+  labels:
+    app: rag-agent
+spec:
+  selector:
+    app: rag-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

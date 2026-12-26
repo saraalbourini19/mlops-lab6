@@ -48,3 +48,47 @@ spec:
             summary: "ml-app latency SLO breached"
             description: "p95 latency is {{ $value }}s over 5m (target p95 <= 0.5s)."
             runbook: "Check /metrics latency histogram, CPU throttling, pod resource pressure, and recent model/input changes. Roll back or scale if needed."
+
+    - name: rag-agent-slo-recording-rules
+      rules:
+        - record: rag_agent:llm_prompt_tokens:rate5m
+          expr: sum(rate(rag_agent_llm_prompt_tokens_total{job="rag-agent"}[5m]))
+        - record: rag_agent:llm_completion_tokens:rate5m
+          expr: sum(rate(rag_agent_llm_completion_tokens_total{job="rag-agent"}[5m]))
+        - record: rag_agent:llm_total_tokens:rate5m
+          expr: |
+            sum(rate(rag_agent_llm_prompt_tokens_total{job="rag-agent"}[5m]))
+            +
+            sum(rate(rag_agent_llm_completion_tokens_total{job="rag-agent"}[5m]))
+        - record: rag_agent:llm_latency_seconds:p95_5m
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(rag_agent_llm_latency_seconds_bucket{job="rag-agent"}[5m]))
+            )
+
+    - name: rag-agent-slo-alerts
+      rules:
+        - alert: RagAgentLLMLatencySLOBreached
+          expr: rag_agent:llm_latency_seconds:p95_5m > 30
+          for: 5m
+          labels:
+            severity: warning
+            service: rag-agent
+            slo: llm-latency
+          annotations:
+            summary: "rag-agent LLM latency SLO breached"
+            description: "LLM call p95 latency is {{ $value }}s over 5m (lab target p95 <= 30s)."
+            runbook: "Check vLLM latency, concurrency/queueing, CPU throttling, and token counts in Grafana; reduce load or scale the model server if sustained."
+
+        - alert: RagAgentLLMTokenUsageSLOBreached
+          expr: rag_agent:llm_total_tokens:rate5m > 100
+          for: 10m
+          labels:
+            severity: warning
+            service: rag-agent
+            slo: token-usage
+          annotations:
+            summary: "rag-agent LLM token usage SLO breached"
+            description: "Token burn is {{ $value | humanize }} tokens/sec over 5m (lab target <= 100 tokens/sec)."
+            runbook: "Inspect Prompt Tokens and Completion Tokens panels, request volume, guardrail blocks, and MAX_AGENT_STEPS; investigate runaway tool loops or unexpected traffic."

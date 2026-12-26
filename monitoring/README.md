@@ -15,21 +15,49 @@ helm install prometheus prometheus-community/kube-prometheus-stack `
   --set grafana.adminPassword=admin
 ```
 
-## Wire up ml-app metrics and the SLO alert
+## Wire up ml-app and rag-agent metrics and the SLO alerts
+
+`monitoring/servicemonitor.yaml` contains two `ServiceMonitor` resources:
+`ml-app` (selects `app: ml-app`) and `rag-agent` (selects `app: rag-agent`).
+Both use `jobLabel: app` and scrape port name `http` at `/metrics`.
 
 ```powershell
 kubectl apply -f monitoring/servicemonitor.yaml
+kubectl apply -f monitoring/rag-agent-service.yaml
 kubectl apply -f slo-alert.yaml
 ```
 
-Verify Prometheus is scraping the `ml-app` target (`job="ml-app"`):
+Verify Prometheus is scraping both targets (`job="ml-app"` and `job="rag-agent"`):
 
 ```powershell
-kubectl get servicemonitor ml-app -n default
+kubectl get servicemonitor ml-app rag-agent -n default
 kubectl port-forward -n monitoring svc/prometheus-kube-prometheus-prometheus 9090:9090
-# Open http://127.0.0.1:9090/targets and look for job="ml-app" (UP)
-# Check the SLO rule loaded: http://127.0.0.1:9090/rules
+# Open http://127.0.0.1:9090/targets and look for job="ml-app" and job="rag-agent" (UP)
+# Check the SLO rules loaded: http://127.0.0.1:9090/rules
 ```
+
+### RAG agent target (`job="rag-agent"`)
+
+The Grafana `Prompt Tokens`, `Completion Tokens`, `Tokens/sec`, `LLM Latency
+p50/p95`, and `Guardrail Blocks` panels query `job="rag-agent"`. The RAG agent
+(`app/rag_agent.py --serve`) exposes `/metrics` on port 8080 by default.
+`monitoring/rag-agent-service.yaml` provides the matching `rag-agent` Service
+(label `app: rag-agent`, port name `http`) in the `default` namespace, but the
+ServiceMonitor can only scrape it when agent pods with matching labels are
+running. The RAG agent Deployment/Pod template must carry label
+`app: rag-agent` and name its container port `http` (containerPort 8080).
+
+Set the agent's `VLLM_BASE_URL` and `ML_PREDICT_URL` explicitly in that
+Deployment (for example `VLLM_BASE_URL=https://<aca-fqdn>/v1` and
+`ML_PREDICT_URL=http://ml-app.default.svc.cluster.local:8000/predict`; see the
+main `README.md` for the local Docker wiring). No RAG-agent Deployment manifest
+is included in this repository yet, so the Service has no endpoints and the
+`rag-agent` target stays DOWN until that workload is deployed with these labels
+and port name.
+
+`slo-alert.yaml` also defines `rag-agent` recording/alert rules using the same
+`job="rag-agent"` selector: p95 LLM latency (`> 30s` for 5m) and total token
+burn rate (`> 100 tokens/sec` for 10m).
 
 ## Grafana dashboard
 
@@ -52,7 +80,10 @@ kubectl port-forward -n monitoring svc/prometheus-kube-prometheus-alertmanager 9
 
 ## Notes
 
-- The dashboard and `slo-alert.yaml` query `job="ml-app"`. The ServiceMonitor
-  sets `jobLabel: app` on the `ml-app` Service so the Prometheus `job` label is
-  exactly `ml-app`.
-- The ServiceMonitor uses port name `http`, which matches `deploy/service.yaml`.
+- The `ml-app` dashboard panels and `ml-app` SLO rules query `job="ml-app"`; the
+  `rag_job` dashboard variable and RAG-agent SLO rules query `job="rag-agent"`.
+  Both ServiceMonitors set `jobLabel: app` so each Service's `app` label becomes
+  the Prometheus `job` label.
+- Both ServiceMonitors use port name `http`; `ml-app` matches
+  `deploy/service.yaml`, and the RAG agent Service must expose port name `http`
+  on `/metrics` (see the RAG agent target section above).

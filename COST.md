@@ -54,22 +54,22 @@ These are separate what-if scenarios; they do **not** change the baseline above.
   ```powershell
   python llm_server/benchmark.py --base-url http://127.0.0.1:8000 --concurrency 1 4 --requests 8 --max-tokens 32 --warmup 1 --out llm_server/results
   ```
-  The CLI keeps `--base-url`, `--out`, and concurrency `1 4`; connection aborts/timeouts now report `error_kind` and setup hints in the console and Markdown/JSON reports.
+  The CLI keeps `--base-url`, `--out`, and concurrency `1 4`; connection aborts/timeouts now report `error_kind` and setup hints in the console and Markdown/JSON reports. The benchmark separates three throughput fields: `tokens_per_second` = output tokens ÷ end-to-end request latency (includes TTFT); `decode_tokens_per_second` = output tokens ÷ (total latency − TTFT), i.e. the generation/decode phase only; and `aggregate.output_tokens_per_second` = total output tokens ÷ wall-clock time for the concurrency level. The cost-per-1M-token math below uses **`decode_tokens_per_second`** consistently (generation-phase throughput, excluding prefill/TTFT); `aggregate.output_tokens_per_second` is reported for capacity planning.
 - **Cold starts are excluded** from the warm throughput/latency rows and are discussed under [Scale-to-Zero Behavior](#scale-to-zero-behavior).
 
-> **Important:** The values in the benchmark table are **illustrative planning figures** for the shared workload above, not measured results from this repository. Replace them with the `median`/`p95`/`aggregate` fields from your own `benchmark_results/benchmark.json` runs before using them for budget decisions.
+> **Important — pending live measurements:** Every value in the benchmark table below is an **illustrative planning figure** for the shared workload above, not a measured result from this repository. No measured laptop or ACA benchmark has been committed yet. Replace these rows with `decode_tokens_per_second` (median) and `aggregate.output_tokens_per_second` from your own `benchmark.json` runs before using them for budget decisions.
 
-### Benchmark results (reference planning scenario)
+### Benchmark results (illustrative planning scenario — pending live runs)
 
 | Metric (warm replica, 32 output tokens) | Laptop (8 vCPU reference) | Azure Container Apps (2 vCPU / 4 GiB) | Notes |
 | --- | ---: | ---: | --- |
-| TTFT p50 / p95 (s), concurrency 1 | 0.70 / 0.95 | 1.60 / 2.40 | Time to first streamed output token. |
-| Total request latency p50 / p95 (s), concurrency 1 | 4.60 / 5.40 | 9.40 / 11.80 | TTFT + generation. |
-| Output tokens/sec, median per request, concurrency 1 | ~8.2 | ~4.1 | (32 tokens) ÷ (latency − TTFT). |
-| Aggregate output tokens/sec, concurrency 4 | ~19.0 | ~6.5 | Wall-clock throughput across 4 concurrent requests. |
-| Relative throughput vs. laptop (concurrency 1) | 1.0x | ~0.5x | Laptop has ~4x more CPU; ACA has 2 vCPU. |
-| Cost per active hour | ~$0.0068 electricity | $0.216 active compute | Laptop excludes hardware purchase; ACA before free grant. |
-| Monthly always-on compute (730 h) | ~$4.93 electricity | $157.68 list; ~$152.28 after 25 h free grant | ACA assumes an active replica 24/7; `min-replicas 0` avoids this at idle. |
+| TTFT p50 / p95 (s), concurrency 1 | 0.70 / 0.95 | 1.60 / 2.40 | **PENDING live run (illustrative).** Time to first streamed output token. |
+| Total request latency p50 / p95 (s), concurrency 1 | 4.60 / 5.40 | 9.40 / 11.80 | **PENDING live run (illustrative).** TTFT + generation. |
+| Decode output tokens/sec (`decode_tokens_per_second`), median per request, concurrency 1 | ~8.2 | ~4.1 | **PENDING live run (illustrative).** (32 tokens) ÷ (total latency − TTFT); generation phase only, excludes prefill/TTFT. |
+| Aggregate output tokens/sec (`aggregate.output_tokens_per_second`), concurrency 4 | ~19.0 | ~6.5 | **PENDING live run (illustrative).** Wall-clock throughput across 4 concurrent requests; capacity metric, not the decode-cost input. |
+| Relative decode throughput vs. laptop (concurrency 1) | 1.0x | ~0.5x | **PENDING live run (illustrative).** Laptop has ~4x more CPU; ACA has 2 vCPU. |
+| Cost per active hour | ~$0.0068 electricity | $0.216 active compute | Published-rate/electricity calculation, not a benchmark measurement. Laptop excludes hardware purchase; ACA before free grant. |
+| Monthly always-on compute (730 h) | ~$4.93 electricity | $157.68 list; ~$152.28 after 25 h free grant | Published-rate/electricity calculation, not a benchmark measurement. ACA assumes an active replica 24/7; `min-replicas 0` avoids this at idle. |
 
 **Interpretation:** the laptop is faster and much cheaper per token, but it is not a shared/managed endpoint. ACA is the managed deployment path and can be cheap for intermittent lab usage because it scales to zero; its cost becomes significant only when kept active for long periods or when throughput is low and the fixed 2 vCPU / 4 GiB allocation is underutilized.
 
@@ -113,26 +113,25 @@ The deployed app requests **2 vCPU and 4 GiB** per active replica:
 For intermittent lab use, the grant covers 25 active hours/month. For example, 60 active hours/month (about 2 hours/day) costs `(60 − 25) × $0.216 = ~$7.56/month` in compute; 25 hours or less costs `$0` in compute charges. Request charges are negligible at lab scale: 1M output tokens at 32 tokens/request is 31,250 requests, or `31,250 / 1,000,000 × $0.40 = $0.0125`.
 
 ### Cost per 1M output tokens formula
-For throughput `T` in **output tokens/second** on one active replica:
+For decode throughput `T_decode` in **output tokens/second** on one active replica, taken from the benchmark's `decode_tokens_per_second` field (median per request; generation phase only, excludes TTFT/prefill):
 
 ```text
-Cost per 1M output tokens = (1,000,000 / T) × $0.000060
-                          = $60 / T
+Cost per 1M output tokens (decode phase) = (1,000,000 / T_decode) × $0.000060
+                                         = $60 / T_decode
 ```
 
-| Active output throughput `T` | Active compute cost per 1M output tokens | Approximate active time for 1M tokens |
+| Decode output throughput `T_decode` | Active compute cost per 1M output tokens (decode phase) | Approximate active decode time for 1M output tokens |
 | ---: | ---: | ---: |
 | 2 tokens/sec | $30.00 | 138.9 hours |
 | 4 tokens/sec | $15.00 | 69.4 hours |
-| 4.1 tokens/sec (illustrative ACA concurrency-1) | **~$14.63** | 67.8 hours |
-| 6.5 tokens/sec (illustrative ACA concurrency-4) | ~$9.23 | 42.7 hours |
+| 4.1 tokens/sec (illustrative ACA concurrency-1 decode median — **PENDING live run**) | **~$14.63** | 67.8 hours |
 | 10 tokens/sec | $6.00 | 27.8 hours |
 | 20 tokens/sec | $3.00 | 13.9 hours |
 
-Add request charges if applicable: with 32 output tokens per request, add `~$0.0125` per 1M output tokens. Free-grant hours reduce the first 25 active hours of the month, so effective cost is lower for low-volume usage. Prompt tokens also consume compute, but the formula above prices **output** tokens; using output tokens/sec makes the figure easy to compare with `llm_server/benchmark.py`.
+Add request charges if applicable: with 32 output tokens per request, add `~$0.0125` per 1M output tokens. Free-grant hours reduce the first 25 active hours of the month, so effective cost is lower for low-volume usage. Prompt/prefill tokens also consume compute, but the formula above prices the **decode phase** only so that every cost row uses the same `decode_tokens_per_second` definition from `benchmark.py`. For full wall-clock cost including TTFT and concurrent batching, use `aggregate.output_tokens_per_second` in a separate calculation (not comparable to the decode-phase column above); the illustrative ACA concurrency-4 value in the benchmark table (~6.5 tokens/sec) is a capacity figure for that purpose, **pending a live run**.
 
 ### Laptop marginal cost per 1M output tokens
-Laptop electricity at 45 W and $0.15/kWh is `0.045 × $0.15 = $0.00675/hour`. At the illustrative 8.2 output tokens/sec, 1M tokens takes `1,000,000 / (8.2 × 3,600) = 33.9 hours`, costing `33.9 × $0.00675 ≈ $0.23` in electricity. If the laptop is treated as a dedicated 24/7 server and its $1,200 purchase price is amortized over 5 years (`$0.0274/hour`), the all-in amortized cost is about `$0.0341/hour × 33.9 hours ≈ $1.16` per 1M output tokens. Hardware lifetime and utilization dominate laptop cost, not electricity.
+Laptop electricity at 45 W and $0.15/kWh is `0.045 × $0.15 = $0.00675/hour`. At the illustrative **decode** throughput of 8.2 output tokens/sec (`decode_tokens_per_second`, pending a live run), 1M output tokens take `1,000,000 / (8.2 × 3,600) = 33.9 hours` of decode time, costing `33.9 × $0.00675 ≈ $0.23` in electricity (decode-phase electricity only; excludes prefill/TTFT). If the laptop is treated as a dedicated 24/7 server and its $1,200 purchase price is amortized over 5 years (`$0.0274/hour`), the all-in amortized cost is about `$0.0341/hour × 33.9 hours ≈ $1.16` per 1M output tokens. Hardware lifetime and utilization dominate laptop cost, not electricity.
 
 ---
 

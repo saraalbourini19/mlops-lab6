@@ -4,12 +4,12 @@
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | `server.py` (HTTP app exposing `/health`, `/predict`, `/metrics`) and `Dockerfile` |
+| `app/` | `rag_agent.py` (FastAPI RAG agent exposing `/ask`, `/health`, `/metrics`), `guardrails.py`, `ml_service/server.py` (FastAPI ML app exposing `/health`, `/predict`, `/metrics`) and `ml_service/Dockerfile` |
 | `deploy/` | Deployment, Service, HPA, GatewayClass/Gateway/HTTPRoute (Argo CD source path) |
 | `argocd/application.yaml` | Argo CD Application pointing at `deploy/` on `main` |
 | `.github/workflows/ci.yml` | CI: builds/pushes image to GHCR and bumps the image tag in `deploy/deployment.yaml` by commit; Argo CD then syncs it |
 | `monitoring/` | Prometheus `ServiceMonitor` + setup/verification instructions |
-| `grafana-dashboard.json` | Four-panel dashboard: RPS, p95 latency, 5xx error rate, prediction distribution |
+| `grafana-dashboard.json` | Ten-panel dashboard: RPS, p95 latency, 5xx error rate, prediction distribution, prompt tokens, completion tokens, tokens/sec, LLM latency p50/p95, and guardrail blocks |
 | `slo-alert.yaml` | PrometheusRule with recording rules + availability (99.9%) and latency (p95 ≤ 0.5s) alerts |
 | `loadtest/k6-load-test.js` | k6 load test that drives CPU so the HPA scales out |
 | `generate_drift_report.py` | Generates reference/shifted CSVs and the Evidently HTML drift report |
@@ -104,7 +104,22 @@ python llm_server/benchmark.py `
   --out llm_server/results
 ```
 
-`benchmark.py` keeps the existing CLI (`--base-url`, `--out`, `--concurrency` including 1 and 4) and now reports `error_kind` plus actionable hints for timeouts, connection aborts, and refused connections in both the console and the Markdown/JSON reports.
+`benchmark.py` keeps the existing CLI (`--base-url`, `--out`, `--concurrency` including 1 and 4) and now reports `error_kind` plus actionable hints for timeouts, connection aborts, and refused connections in both the console and the Markdown/JSON reports. It reports `tokens_per_second` (output tokens ÷ end-to-end latency) and `decode_tokens_per_second` (output tokens ÷ (total latency − TTFT)) in JSON, next to the wall-clock `aggregate.output_tokens_per_second`.
+
+### Run the ML prediction service and wire the RAG agent
+
+`app/ml_service/server.py` is a FastAPI service exposing `/health`, `/predict`, and `/metrics` on port 8000 inside its container. `app/rag_agent.py` calls `ML_PREDICT_URL`, which defaults to `http://127.0.0.1:8001/predict` so it does not collide with vLLM on port 8000. Run the predictor on host port 8001 and pass both service URLs explicitly:
+
+```powershell
+docker build -t ml-predict app/ml_service
+docker run --rm --name ml-predict -p 127.0.0.1:8001:8000 ml-predict
+
+$env:VLLM_BASE_URL = "http://127.0.0.1:8000/v1"
+$env:ML_PREDICT_URL = "http://127.0.0.1:8001/predict"
+python app/rag_agent.py --serve --host 127.0.0.1 --port 8080
+```
+
+For in-cluster or Container Apps deployments, set `VLLM_BASE_URL` and `ML_PREDICT_URL` in the agent's manifest/environment (for example `VLLM_BASE_URL=https://<aca-fqdn>/v1` and `ML_PREDICT_URL=http://ml-app.default.svc.cluster.local:8000/predict`, or the deployed predictor URL). Do not point `ML_PREDICT_URL` at the vLLM origin unless that origin really serves `/predict`. `monitoring/README.md` documents the matching `app: rag-agent` Service labels and port name for Prometheus scraping.
 
 ### Known CPU/container behaviour and remaining limitations
 

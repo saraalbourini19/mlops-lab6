@@ -3,7 +3,9 @@
 The agent retrieves relevant sections from ``app/docs`` with a small, pure-Python
 TF-IDF index, sends the question plus retrieved context to an OpenAI-compatible
 vLLM endpoint (``VLLM_BASE_URL``), and exposes one tool, ``predict_ml(payload)``,
-which POSTs the payload to ``ML_PREDICT_URL`` (default ``http://localhost:8000/predict``).
+which POSTs the payload to ``ML_PREDICT_URL`` (default ``http://127.0.0.1:8001/predict``).
+Set ``VLLM_BASE_URL`` and ``ML_PREDICT_URL`` explicitly when vLLM and the ML
+service run as separate containers or deployments.
 
 Every request is traced with MLflow. The trace has a root ``rag_agent`` span and
 nested spans for ``retrieval``, ``llm_call``, and ``tool_predict`` recording
@@ -21,7 +23,7 @@ Environment variables:
     VLLM_TEMPERATURE    Sampling temperature (default: 0.0)
     VLLM_MAX_TOKENS     Max completion tokens per call (default: 512)
     VLLM_ENABLE_THINKING  "1" to let Qwen3 emit thinking tokens (default: 0)
-    ML_PREDICT_URL      ML prediction endpoint (default: http://localhost:8000/predict)
+    ML_PREDICT_URL      ML prediction endpoint (default: http://127.0.0.1:8001/predict)
     ML_PREDICT_TIMEOUT_SECONDS  Prediction request timeout (default: 30)
     RAG_DOCS_DIR        Directory with markdown notes (default: app/docs)
     RAG_TOP_K           Number of chunks to retrieve (default: 3)
@@ -114,7 +116,7 @@ RAG_AGENT_GUARDRAIL_BLOCKS = PrometheusCounter(
 
 DEFAULT_VLLM_BASE_URL = "http://localhost:8000/v1"
 DEFAULT_VLLM_MODEL = "Qwen/Qwen3-0.6B"
-DEFAULT_ML_PREDICT_URL = "http://localhost:8000/predict"
+DEFAULT_ML_PREDICT_URL = "http://127.0.0.1:8001/predict"
 DEFAULT_EXPERIMENT_NAME = "mlops-lab6-rag-agent"
 DEFAULT_DOCS_DIR = Path(__file__).resolve().parent / "docs"
 

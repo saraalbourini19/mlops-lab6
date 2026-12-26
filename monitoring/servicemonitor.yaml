@@ -20,3 +20,26 @@ spec:
       path: /metrics
       interval: 15s
       scrapeTimeout: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: rag-agent
+  labels:
+    app: rag-agent
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: rag-agent
+  namespaceSelector:
+    matchNames:
+      - default
+  # Use the RAG agent Service's `app` label as the Prometheus `job` label so
+  # job="rag-agent" in grafana-dashboard.json and slo-alert.yaml matches.
+  jobLabel: app
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s

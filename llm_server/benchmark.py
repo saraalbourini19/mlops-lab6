@@ -3,7 +3,8 @@
 
 The script sends the same chat-completion request at concurrency levels 1 and
 4 (configurable via ``--concurrency``), measures time-to-first-token (TTFT),
-end-to-end request latency, and output tokens/sec, then writes:
+end-to-end request latency, end-to-end output tokens/sec, and decode-phase
+output tokens/sec, then writes:
 
 * ``<out>.json`` (or ``<out>/benchmark.json``) -- configuration, aggregate
   statistics, and every individual request sample.
@@ -141,6 +142,7 @@ class RequestResult:
     prompt_tokens: Optional[int] = None
     output_tokens: int = 0
     tokens_per_second: Optional[float] = None
+    decode_tokens_per_second: Optional[float] = None
     error: Optional[str] = None
     error_kind: Optional[str] = None
 
@@ -153,6 +155,9 @@ class RequestResult:
             "prompt_tokens": self.prompt_tokens,
             "output_tokens": self.output_tokens,
             "tokens_per_second": _round_or_none(self.tokens_per_second),
+            "decode_tokens_per_second": _round_or_none(
+                self.decode_tokens_per_second
+            ),
             "error": self.error,
             "error_kind": self.error_kind,
         }
@@ -500,6 +505,16 @@ def measure_request(
         tokens_per_second = (
             output_tokens / total_latency_s if total_latency_s > 0 else None
         )
+        decode_time_s = (
+            total_latency_s - ttft_s
+            if ttft_s is not None and total_latency_s > ttft_s
+            else None
+        )
+        decode_tokens_per_second = (
+            output_tokens / decode_time_s
+            if decode_time_s is not None and decode_time_s > 0
+            else None
+        )
         return RequestResult(
             request_id=request_id,
             ok=True,
@@ -508,6 +523,7 @@ def measure_request(
             prompt_tokens=prompt_tokens,
             output_tokens=output_tokens,
             tokens_per_second=tokens_per_second,
+            decode_tokens_per_second=decode_tokens_per_second,
         )
     except HTTPError as exc:
         return RequestResult(
@@ -681,6 +697,9 @@ def summarize_level(
         "total_latency_s": _stats([sample.total_latency_s for sample in successes]),
         "tokens_per_second": _stats(
             [sample.tokens_per_second for sample in successes]
+        ),
+        "decode_tokens_per_second": _stats(
+            [sample.decode_tokens_per_second for sample in successes]
         ),
         "aggregate": {
             "prompt_tokens": (
@@ -878,8 +897,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         [
             "",
             "_Mean Tokens/s = output tokens / end-to-end latency per successful "
-            "request. Aggregate Tokens/s = total output tokens / wall-clock time "
-            "for the concurrency level._",
+            "request. JSON `decode_tokens_per_second` uses output tokens / "
+            "(total latency - TTFT), excluding prefill. Aggregate Tokens/s = total "
+            "output tokens / wall-clock time for the concurrency level._",
             "",
         ]
     )

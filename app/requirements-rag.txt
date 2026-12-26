@@ -1,4 +1,4 @@
-# Dependencies for app/rag_agent.py (the existing app/server.py only needs prometheus-client).
+# Dependencies for app/rag_agent.py (app/ml_service/server.py needs fastapi, uvicorn, and prometheus-client).
 # Install with: pip install -r app/requirements-rag.txt
 fastapi>=0.115
 uvicorn>=0.30
